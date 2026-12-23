@@ -171,7 +171,7 @@ export function arm(def, context, onAir) {
                     label: team,
                     ready: up,
                     data: { side: which },
-                    summary: `GOAL ${team} — on the bug for ${Math.round((def.autoOut ?? 0) / 1000)}s, then the bug goes off. Update the score, then take the bug back.`,
+                    summary: `GOAL ${team} on the bug, then the big score goes up by one. The bug stays off: update the score, then take it back.`,
                 };
             });
             return {
@@ -179,7 +179,7 @@ export function arm(def, context, onAir) {
                 data: null,
                 takes,
                 summary: up
-                    ? 'Clears itself and takes the bug off with it — update the score, then take the bug back.'
+                    ? 'GOAL, then the big score goes up by one. The bug stays off after: update the score, then take it back.'
                     : 'Put the scorebug up first — this celebrates on it.',
             };
         }

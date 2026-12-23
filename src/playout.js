@@ -120,8 +120,10 @@ const MANIFEST = [
     layer: 'bug',
     // The payload is only which side scored, and that must not change mid-take.
     feed: 'frozen',
-    // Built by about 2.2s, held to here, then a two-thirds-of-a-second strike.
-    autoOut: 4_000,
+    // Two halves on the renderer's own clock: GOAL to 4s, then the score, big, going up by
+    // one. This is when the second half leaves, which takes 1.4s. A renderer from before
+    // the big score just holds GOAL until here, so ship the renderer first.
+    autoOut: 8_400,
     hides: [],
   },
   {
